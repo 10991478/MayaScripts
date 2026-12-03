@@ -464,11 +464,11 @@ def create_pv_locator(primary_choice, secondary_choice):
         # 5. Create the locator and its group.
         # The group will inherit the middle joint's world transform.
         locator_group = cmds.createNode(
-            "transform", name="Temp_PV_Loc_Grp"
+            "transform", name= f"{handle}_Loc_Grp"
         )
 
         locator = cmds.spaceLocator(
-            name="Temp_PV_Loc"
+            name=f"{handle}_Loc"
         )[0]
 
         cmds.parent(locator, locator_group)
@@ -528,7 +528,7 @@ def create_pv_locator(primary_choice, secondary_choice):
 
         cmds.inViewMessage(
             amg=(
-                "Created <hl>Temp_PV_Loc_Grp</hl> "
+                f"Created <hl>{handle}_Loc_Grp</hl> "
                 "from the selected spring solver."
             ),
             position="topCenter",

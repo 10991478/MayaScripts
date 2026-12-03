@@ -3,8 +3,8 @@
 import re
 import maya.cmds as cmds
 
-def filter_selection_ui_v6_4_fix2():
-    win = "filterSelectionUI_v6_4_fix2"
+def filter_selection_ui():
+    win = "filterSelectionUI"
     if cmds.window(win, exists=True):
         cmds.deleteUI(win)
 
@@ -257,14 +257,19 @@ def filter_selection_ui_v6_4_fix2():
                 matches = True
 
             if matches:
-                parents = cmds.listRelatives(
-                    item, parent=True, fullPath=True
-                ) or []
-
-                if parents:
-                    result.extend(parents)
-                else:
+                # Joints are already transform nodes, so keep the
+                # actual joint instead of selecting its parent.
+                if nt == "joint":
                     result.append(item)
+                else:
+                    parents = cmds.listRelatives(
+                        item, parent=True, fullPath=True
+                    ) or []
+
+                    if parents:
+                        result.extend(parents)
+                    else:
+                        result.append(item)
 
         if include_groups:
             for item in sel:
@@ -588,4 +593,4 @@ def filter_selection_ui_v6_4_fix2():
     cmds.showWindow(win)
 
 # Run UI
-filter_selection_ui_v6_4_fix2()
+filter_selection_ui()

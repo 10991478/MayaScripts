@@ -1,5 +1,4 @@
-# Maya rig control selector with JSON configuration saving/loading.
-# Stage 1: save and restore a rig window, including its sets and groups.
+# Maya rig controls selector with JSON config saving/loading
 
 import os
 import re

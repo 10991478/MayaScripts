@@ -1,6 +1,4 @@
-"""
-Select 3 joints in a hierarchy, starting with parent going to child, to orient joints orthogonally and ready for IK
-"""
+# Select 3 joints in a hierarchy, starting with parent going to child, to orient joints orthogonally and ready for IK
 
 import maya.cmds as cmds
 import math

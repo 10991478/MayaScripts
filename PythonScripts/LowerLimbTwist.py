@@ -1,5 +1,4 @@
-#This script is for creating lower-limb twist joints setup. Select the elbow & wrist (or knee and ankle) joints then run!
-
+#This script is for creating lower-limb twist joints setup. Select the elbow & wrist (or knee and ankle) joints
 
 
 import maya.cmds as cmds
